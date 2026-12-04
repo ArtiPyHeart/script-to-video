@@ -1,0 +1,22 @@
+# macOS system files
+.DS_Store
+._*
+.AppleDouble
+
+# Audio & video media files (kept local, excluded from git)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Python / local environment & backups
+__pycache__/
+*.pyc
+.venv/
+*.bak-*

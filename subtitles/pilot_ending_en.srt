@@ -1,0 +1,15 @@
+1
+00:00:00,200 --> 00:00:04,280
+Next day, he came to the office with his laptop bag as usual.
+
+2
+00:00:04,650 --> 00:00:09,370
+After sitting down, he pulled out an Administrative Aptitude Test book from his bag.
+
+3
+00:00:09,850 --> 00:00:11,850
+Then he walked over to the front desk:
+
+4
+00:00:12,650 --> 00:00:14,950
+"Hi, how do I get a monthly pass?"
