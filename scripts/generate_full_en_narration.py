@@ -1,5 +1,6 @@
-"""Generate all 11 English narration WAVs (Sohee) locally via mlx-audio Qwen3-TTS."""
+"""Generate English narration WAVs (Sohee) locally via mlx-audio Qwen3-TTS."""
 
+import argparse
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -21,7 +22,7 @@ INSTRUCT = (
 SEGMENTS = [
     (
         "n01_s1_intro.wav",
-        "Hi everyone. How could innovation policy help young people find jobs in China? Meet Jackie Ma.",
+        "Hi everyone! We’re the China Group. Today, we’d like to explore how innovation policy can create better job opportunities for young graduates in China. Let’s start with a story. Meet Jackie Ma.",
     ),
     (
         "n02_s2_985_mum.wav",
@@ -34,12 +35,12 @@ SEGMENTS = [
     ),
     (
         "n04_s3_robotic_arm.wav",
-        "Four years later, it looked like they were right. For his final project, Jackie had built and tested a robotic arm.",
+        "Four years later, Jackie graduated with a robotic arm project under his belt. He had built and tested the arm himself.",
     ),
     (
         "n05_s3_cancelled.wav",
-        "A robotics company saw his video and invited him to interview for a role testing prototypes. "
-        "The night before, they cancelled. The research funding hadn’t come through.",
+        "A robotics company saw his project video and invited him to interview for a job testing prototypes. "
+        "But the night before the interview, they cancelled. The research funding hadn’t come through.",
     ),
     (
         "n06_s4a_job_fair.wav",
@@ -57,7 +58,7 @@ SEGMENTS = [
     ),
     (
         "n09_s6_morning_commute.wav",
-        "Soon, Jackie was leaving home every morning with his laptop. His mum beamed.",
+        "Soon, Jackie was leaving home with his laptop. His mum beamed.",
     ),
     (
         "n10_s7_pretend_office.wav",
@@ -86,9 +87,21 @@ def load_custom_voice_model():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate Qwen3-TTS Sohee narration WAVs.")
+    parser.add_argument(
+        "--only",
+        type=str,
+        default="",
+        help="Comma-separated prefix filter (e.g. n01,n04,n05,n09).",
+    )
+    args = parser.parse_args()
+    only_prefixes = [p.strip().lower() for p in args.only.split(",") if p.strip()]
+
     _, model = load_custom_voice_model()
     total_dur = 0.0
     for fname, text in SEGMENTS:
+        if only_prefixes and not any(fname.lower().startswith(pref) for pref in only_prefixes):
+            continue
         out_path = OUT_DIR / fname
         results = list(
             model.generate_custom_voice(

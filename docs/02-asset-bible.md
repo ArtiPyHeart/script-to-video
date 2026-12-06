@@ -1,93 +1,91 @@
-# 阶段 2：资产圣经（Asset Bible）
+# Stage 2: Asset Bible
 
-- **文档版本**：`v1.1`（Gate 2 基准资产图已生成并完成视觉初检，待用户验收后注册可灵 Element）
-- **视觉基准**：现代写实电影摄影风格，自然光影，中国当代真实都市与县城生活质感（人物定妆 `3:4` 清晰半身，场景与道具 `16:9` 宽画幅）。
-- **状态说明**：7 张基准资产图已通过 `magpie-image` 生成并落盘至 `assets/`，**尚未注册可灵 Element 或调用付费生视频**。
-
----
-
-## 1. 核心角色资产（拟注册为可灵 Element 主体）
-
-### 1.1 `CHAR_XIAOLIN` — 小林（第一主角）
-- **剧情定位**：985 自动化专业应届毕业生，贯穿全片 90% 以上镜头。
-- **不可变外貌锚点（Identity Lock）**：
-  - 22–23 岁中国青年男性，身高约 175cm，身形偏清瘦，鹅蛋脸，眉眼干净有微弱疲惫感（淡淡黑眼圈），**不戴眼镜**（便于特写传达微表情与眼神失落），自然略微凌乱的黑短发，无胡须。
-- **服装状态版本（Wardrobe States）**：
-  - **`S1_INTERVIEW`（大学后期 & 求职面试态）**：浅灰蓝色纯棉牛津纺长袖衬衫（袖口偶有微卷，领口解开一颗扣）内搭纯白圆领 T 恤，深灰休闲长裤，白色旧运动鞋，背黑色方形电脑双肩包。
-  - **`S2_DAILY`（回家后 / 假装上班日常态）**：深炭灰色拉链连帽卫衣（或深藏青简约休闲夹克）内搭纯白圆领 T 恤，深色牛仔裤，同款黑色方形电脑双肩包（始终保留这只包作为“背负期待”的视觉符号）。
-- **禁改项（Forbidden Drift）**：禁止变成网红韩系爱豆脸、禁止出现精致发胶造型、禁止无故戴眼镜或换成西装革履。
-- **参考与入库登记**：
-  - `ref_image_s1`: `assets/char_xiaolin_s1_front.png`（`1024x1536`，视觉初检 `passed`：无眼镜、微疲惫眼神、浅灰蓝衬衫+白T+黑双肩包）
-  - `ref_image_s2`: `assets/char_xiaolin_s2_daily.png`（`1024x1536`，视觉初检 `passed`：与 S1 面容/发型/背包高度一致，深炭灰拉链卫衣+深色牛仔裤）
-  - `kling_element_id`: 账号 1 `328287420204216`；账号 2 `328419592255775`（均已上传 `s1` + `s2` 完成注册）
-
-### 1.2 `CHAR_DAD` — 小林爸爸
-- **剧情定位**：50 岁出头的中国县城/三线城市普通父亲，出场于两场餐桌戏（第 3 幕催出门、第 4 幕劝考公）。
-- **不可变外貌锚点**：
-  - 52 岁中国中年男性，短平头略带两鬓银白，面容朴实敦厚带生活风霜，眼角有细纹，不戴眼镜。
-- **服装状态**：深藏青色立领居家休闲拉链夹克内搭浅灰棉质 Polo 衫。
-- **声音气质**：低沉平缓、略显克制的中年男声（对白由可灵原生同步生成）。
-- **参考与入库登记**：
-  - `ref_image`: `assets/char_dad.png`（`1024x1536`，视觉初检 `passed`：平头两鬓微白、深藏青夹克+浅灰Polo，写实质感自然）
-  - `kling_element_id`: 账号 2 `328419594257020`（已上传注册，`taskTraceId: 01a244a5-bc9f-76c7-a5b8-b2ee2bc17790`）
-
-### 1.3 `CHAR_MOM` — 小林妈妈
-- **剧情定位**：50 岁普通中国母亲，出场于餐桌戏（以及微信/电话对白）。
-- **不可变外貌锚点**：
-  - 50 岁中国中年女性，齐耳微蓬黑短发，圆润面庞，眼神慈祥但眉间常带一丝焦虑与操心。
-- **服装状态**：米杏色（或浅灰紫）素雅居家针织开衫内搭纯棉圆领衫。
-- **声音气质**：温柔关切、语速略急的普通中年女声（餐桌对白与电话回问由可灵原生/音频控制保持一致）。
-- **参考与入库登记**：
-  - `ref_image`: `assets/char_mom.png`（`1024x1536`，视觉初检 `passed`：齐耳短发、米杏针织开衫，神态慈祥略带操心）
-  - `kling_element_id`: 账号 1 `328414787208267`；账号 2 `328419595225559`（均已上传注册）
+- **Document Version**: `v1.2 (Gate 2 Complete — Core Characters Registered as Kling Elements)`
+- **Visual Standard**: Modern realistic cinema photography, natural practical lighting, authentic contemporary Chinese urban and small-city textures (`3:4` half-body character turnarounds; `16:9` widescreen environments and props).
+- **Status**: All **7 master reference assets** were generated via `magpie-image` (`codex/gpt-image-2`), verified via visual QC, saved to `assets/`, and all 3 recurring characters were registered as Kling Elements across Account #1 and Account #2 (Element creation costs `0` Kling credits).
 
 ---
 
-## 2. 单场功能性配角（首帧锚图控制，无需注册 Element）
+## 1. Core Character Assets (Registered Kling Elements)
 
-> 这些角色仅在单一场景出场 1 个镜头包，由 `magpie-image` 在对应镜头的首帧锚图中锁定服装与年龄气质，避免浪费主体额度或引入跨镜混淆。
+### 1.1 `CHAR_XIAOLIN` — Jackie Ma / Xiaolin (Protagonist)
+- **Narrative Role**: Elite "985" university automation graduate; appears in >90% of film shots.
+- **Immutable Identity Lock**:
+  - 22–23-year-old Chinese male, ~175cm tall, slim build, oval face, clean features with subtle signs of fatigue (light under-eye shadows), **no glasses** (essential for subtle eye-expression close-ups), slightly messy natural short black hair, clean-shaven.
+- **Wardrobe States**:
+  - **`S1_INTERVIEW` (Senior Year & Interviews)**: Light slate-blue cotton Oxford long-sleeve shirt (one top button undone, sleeves occasionally rolled) over a plain white crewneck tee, charcoal casual trousers, worn white sneakers, black rectangular laptop backpack.
+  - **`S2_DAILY` (At Home & Pretend-to-Work Office)**: Dark charcoal zip-up hoodie (or minimalist dark navy casual jacket) over a plain white crewneck tee, dark jeans, carrying the same black rectangular laptop backpack (preserved throughout as a visual motif of carrying expectations).
+- **Forbidden Drift**: No K-pop idol styling, no heavy hair gel, no unprompted glasses, and no formal business suit.
+- **Reference Files & Kling Element IDs**:
+  - `ref_image_s1`: [char_xiaolin_s1_front.png](../assets/char_xiaolin_s1_front.png) (`1024x1536`, QC `passed` — no glasses, subtle tired gaze, slate-blue shirt + white tee + black backpack)
+  - `ref_image_s2`: [char_xiaolin_s2_daily.png](../assets/char_xiaolin_s2_daily.png) (`1024x1536`, QC `passed` — consistent face/hair/backpack from S1, dark charcoal zip hoodie + dark jeans)
+  - `kling_element_id`: Account #1 `328287420204216`; Account #2 `328419592255775` (both registered using `s1` + `s2`)
 
-| 资产 ID | 角色 | 外貌与服装基调 | 出现场次 |
+### 1.2 `CHAR_DAD` — Jackie's Father
+- **Narrative Role**: Ordinary father in his early 50s from a third-tier/county city; appears in Act 4 dining-table scene handing over the civil service prep book.
+- **Immutable Identity Lock**:
+  - 52-year-old middle-aged Chinese man, short crew cut with slight silvering at the temples, earnest weathered features, natural crow's-feet lines, no glasses.
+- **Wardrobe State**: Dark navy stand-collar casual zip jacket worn over a light grey cotton polo shirt.
+- **Voice Profile**: Calm, low-pitched, restrained middle-aged male tone.
+- **Reference File & Kling Element ID**:
+  - `ref_image`: [char_dad.png](../assets/char_dad.png) (`1024x1536`, QC `passed` — crew cut with silver temples, dark navy jacket + light grey polo, authentic lived-in texture)
+  - `kling_element_id`: Account #2 `328419594257020` (registered, `taskTraceId: 01a244a5-bc9f-76c7-a5b8-b2ee2bc17790`)
+
+### 1.3 `CHAR_MOM` — Jackie's Mother
+- **Narrative Role**: 50-year-old Chinese mother; appears in Act 1 notification photo, Act 3 morning departure, and Act 3 dining-table twist (plus family chat framing).
+- **Immutable Identity Lock**:
+  - 50-year-old middle-aged Chinese woman, chin-length slightly voluminous black bob hair, warm round face, caring eyes with subtle everyday worry between the brows.
+- **Wardrobe State**: Beige-apricot (or soft heather) knit home cardigan over a plain cotton crewneck top.
+- **Voice Profile**: Warm, expressive, slightly brisk middle-aged female voice (used in `SH12` native English dialogue).
+- **Reference File & Kling Element ID**:
+  - `ref_image`: [char_mom.png](../assets/char_mom.png) (`1024x1536`, QC `passed` — chin-length hair, beige knit cardigan, caring yet slightly anxious expression)
+  - `kling_element_id`: Account #1 `328414787208267`; Account #2 `328419595225559` (both registered)
+
+---
+
+## 2. Single-Scene Supporting Characters (Keyframe-Controlled, No Element Slot Needed)
+
+> These roles appear in single-scene shot packages and are anchored directly in Stage 4 start keyframes generated via `magpie-image`, conserving Element slots and avoiding cross-character bleed.
+
+| Asset ID | Role | Appearance & Wardrobe Baseline | Scene |
 | :--- | :--- | :--- | :--- |
-| `CHAR_HR` | 机器人公司招聘人员 | 28–30 岁干练女 HR，黑色简约西装外套 + 白内搭，淡妆，拿着简历文件夹，礼貌而疏离 | 第 2 幕 · 机器人公司 |
-| `CHAR_BOSS` | 老家制造厂老板 | 45–48 岁中年男厂长/老板，微胖，深灰工装夹克或深色 Polo 衫，夹着几份设备商印刷方案，眼神焦虑实际 | 第 2 幕 · 老家制造车间 |
-| `CHAR_INTERVIEWER` | 大厂产线面试官 | 35 岁左右资深技术主管，深色衬衫/格子衬衫，眼神匆忙直接，桌面摊着工装图纸或笔记本电脑 | 第 2 幕 · 第三家企业 |
-| `CHAR_RECEPTIONIST` | 假装上班公司前台 | 24–26 岁年轻女性，穿简洁米白/浅灰西装马甲或极简休闲职业装，坐在极简白灰前台后，礼貌职业微笑 | 第 3 幕 & 第 4 幕（跨场复用同一首帧基准） |
+| `CHAR_HR` / Booth Recruiter | Company Representative | Late-20s/early-30s poised representative in clean black/charcoal blazer over white top, polite yet guarded expression | Act 2 — Job Fair (`SH07`) |
+| `CHAR_BOSS` | Factory Owner | 45–48-year-old middle-aged male factory owner, slightly stocky, dark grey workwear jacket over polo shirt, pragmatic anxious expression beside crated equipment | Act 2 — Factory Visit (`SH08`, `SH09`) |
+| `CHAR_INTERVIEWER` | Tech Supervisor | ~35-year-old senior technical lead in dark/plaid button-up shirt, brisk manner *(consolidated into the two-company job-fair + factory arc in final v2/v3 storyboard)* | Act 2 (early outline) |
+| `CHAR_RECEPTIONIST` | Pretend-to-Work Receptionist | 24–26-year-old young woman in tailored cream/light-grey blazer vest seated behind a minimalist white reception counter, polite professional expression | Act 3 (`SH13`, `SH14`) & Act 4 (`SH15-b`, `SH16`) |
 
 ---
 
-## 3. 核心复用场景资产（`LOC_*`）
+## 3. Core Recurring Environments (`LOC_*`)
 
-| 资产 ID | 场景名称 | 空间布局与光影规范 | 出现场次 |
+| Asset ID | Location Name | Spatial Layout & Lighting Standard | Scenes |
 | :--- | :--- | :--- | :--- |
-| `LOC_DINING_ROOM` | 老小区家庭餐厅 | 1990–2000 年代感三线城市普通住宅餐厅，暖黄吸顶灯照亮略显局促的深木色方形餐桌、几道家常菜与白瓷碗筷、墙面淡米色配普通日历或电风扇一角，生活气息浓厚 | 第 3 幕 & 第 4 幕餐桌戏 |
-| `LOC_FAKE_OFFICE` | “假装上班”共享办公区与前台 | 极简冷白/中性灰现代小微共享空间：白色前台写字台、几张干净的浅木色共享工位、电脑显示器、零星年轻人在工位敲键盘；窗外是城市日间白光——表面体面干净，却透着疏离空洞感 | 第 3 幕 & 第 4 幕 |
-| `LOC_BEDROOM_DESK` | 小林夜间卧室书桌 | 普通卧室一角，深夜关着顶灯，仅一盏暖黄桌面台灯照亮笔记本电脑屏幕与摊开的习题册，窗外隐约城市夜色 | 第 4 幕深夜刷题 |
+| `LOC_DINING_ROOM` | Apartment Family Dining Room | Lived-in 1990s–2000s third-tier Chinese residential dining room; warm ceiling light illuminating a modest dark-wood dining table, everyday dishes, white porcelain bowls/chopsticks, pale beige walls with wall calendar or corner fan | Act 1 (`SH02-a`), Act 3 (`SH11`, `SH12`) & Act 4 (`SH15-a`) |
+| `LOC_FAKE_OFFICE` | Pretend-to-Work Shared Office & Reception | Minimalist cool-white / neutral-grey micro-coworking space: clean white reception counter, neat light-wood shared desks with laptops/monitors, scattered young people typing quietly, cool city daylight outside — outwardly polished yet subtly hollow | Act 3 (`SH13`, `SH14`) & Act 4 (`SH15-b`, `SH16`) |
+| `LOC_BEDROOM_DESK` | Jackie's Nighttime Bedroom Desk | Modest bedroom corner; overhead light off, single warm desk lamp illuminating laptop screen and interview notes against dim apartment night background | Act 2 (`SH05-a`) |
 
 ---
 
-## 4. 关键叙事道具资产（`PROP_*`）
+## 4. Key Narrative Props (`PROP_*`)
 
-| 资产 ID | 道具名称 | 视觉规范与一致性要求 | 出现场次 |
+| Asset ID | Prop Name | Visual Standard & Continuity Rule | Scenes |
 | :--- | :--- | :--- | :--- |
-| `PROP_BACKPACK` | 黑色方形电脑双肩包 | 略带使用磨损感的深黑色尼龙商务休闲双肩包（无明显 Logo），作为小林从“出门找工作”到“掏出《行测》办月卡”的核心视觉符号 | 第 3 幕 & 第 4 幕 |
-| `PROP_ROBOT_ARM` | 高校实验室桌面六轴机械臂 | 银灰与黑色金属关节的小型教学用六轴桌面机械臂，固定在实验室木桌面上，连接着控制线缆与笔记本电脑 | 第 1 幕大学毕设 |
-| `PROP_XINGCE_BOOK` | 《行政职业能力测验》真题书 | 白蓝红经典考公辅导书厚实封面，封面清晰无乱码中文大字 **“行政职业能力测验”**；先由 `magpie-image` 单独锁定精准封面与角度，再用于结局掏书特写 | 第 4 幕深夜 & 结局前台 |
+| `PROP_BACKPACK` | Black Rectangular Laptop Backpack | Slightly worn matte-black nylon commuter backpack (unbranded), serving as the continuous visual anchor from campus arrival and job hunting to daily fake commutes and final exam prep | Act 1 (`SH01`), Act 2 (`SH08`), Act 3 (`SH11`) |
+| `PROP_ROBOT_ARM` | Desktop / Compact 6-Axis Robotic Arm | Orange-and-black articulated industrial/lab 6-axis robotic arm used across the campus lab test (`SH04`), job-fair demo video (`SH06`, `SH07`), and unboxed factory crate (`SH08`, `SH09`) to unify all three industry beats visually | Act 1 (`SH04`) & Act 2 (`SH06`–`SH09`) |
+| `PROP_XINGCE_BOOK` | Civil Service Exam Prep Book (*Administrative Aptitude Test*) | Thick classic white-blue-red civil service exam prep textbook (`assets/prop_xingce_book.png`) with crisp Chinese cover typography locked in advance by `magpie-image`, passed from Dad (`SH15-a`) to the final reception counter callback (`SH15-b`, `SH16`) | Act 4 (`SH15-a`, `SH15-b`, `SH16`) |
 
 ---
 
-## 5. 阶段 2 基准出图与视觉初检记录（Gate 2 待验收）
+## 5. Stage 2 Master Asset Generation & Visual QC Record (`0` Kling Credits)
 
-以下 **7 张基准资产图** 已使用 **`magpie-image`（`codex/gpt-image-2`）** 生成并保存至 `assets/`（0 可灵积分消耗）：
+The following **7 master asset plates** were generated using **`magpie-image` (`codex/gpt-image-2`)** and saved under `assets/` before Stage 4 keyframe synthesis:
 
-| 序号 | 实际文件 | 尺寸 | 视觉初检结论 | 后续动作 |
+| # | File Path | Dimensions | Visual QC Result | Downstream Use |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | `assets/char_xiaolin_s1_front.png` | `1024x1536` | `passed` — 普通985工科生气质自然，无眼镜/无文字 | 验收后上传作 `CHAR_XIAOLIN` 主图 |
-| 2 | `assets/char_xiaolin_s2_daily.png` | `1024x1536` | `passed` — 基于 S1 派生，面部与黑色双肩包高度一致 | 验收后上传作 `CHAR_XIAOLIN` 副图 |
-| 3 | `assets/char_dad.png` | `1024x1536` | `passed` — 朴实克制中年父亲，服装/年龄吻合 | 验收后上传注册 `CHAR_DAD` |
-| 4 | `assets/char_mom.png` | `1024x1536` | `passed` — 慈祥操心中年母亲，服装/神态吻合 | 验收后上传注册 `CHAR_MOM` |
-| 5 | `assets/loc_dining_room.png` | `1717x916` | `passed` — 暖黄灯老小区餐厅空镜，底部干净预留字幕区 | 作两场餐桌戏参考底图 |
-| 6 | `assets/loc_fake_office.png` | `1774x887` | `passed` — 冷白极简前台+工位空镜，无多余文字 | 作第 3/4 幕同空间参考底图 |
-| 7 | `assets/prop_xingce_book.png` | `1672x941` | `passed` — 封面“行政职业能力测验”及“公务员录用考试辅导教材”零错字 | 供结局掏书镜头锚定 |
-
-*(待您确认上述 7 张图后，立刻将 3 位核心角色注册为可灵 Element 并记录 `element_id`，同时推进阶段 3 完整分镜与音轨。)*
+| 1 | [char_xiaolin_s1_front.png](../assets/char_xiaolin_s1_front.png) | `1024x1536` | `passed` — authentic engineering graduate look, no glasses, zero stray text | Registered as `CHAR_XIAOLIN` primary look (Account #1 & #2) |
+| 2 | [char_xiaolin_s2_daily.png](../assets/char_xiaolin_s2_daily.png) | `1024x1536` | `passed` — derived from S1 with consistent face & black backpack | Registered as `CHAR_XIAOLIN` daily look (Account #1 & #2) |
+| 3 | [char_dad.png](../assets/char_dad.png) | `1024x1536` | `passed` — understated middle-aged father, accurate wardrobe & hair | Registered as `CHAR_DAD` (Account #2) |
+| 4 | [char_mom.png](../assets/char_mom.png) | `1024x1536` | `passed` — warm, slightly worried middle-aged mother, accurate knitwear | Registered as `CHAR_MOM` (Account #1 & #2) |
+| 5 | [loc_dining_room.png](../assets/loc_dining_room.png) | `1717x916` | `passed` — warm residential dining room plate with clean 15% bottom safe zone | Environment reference for `SH02-a`, `SH11`, `SH12`, `SH15-a` |
+| 6 | [loc_fake_office.png](../assets/loc_fake_office.png) | `1774x887` | `passed` — cool minimalist reception & coworking plate, zero stray signage | Environment reference for `SH13`, `SH14`, `SH15-b`, `SH16` |
+| 7 | [prop_xingce_book.png](../assets/prop_xingce_book.png) | `1672x941` | `passed` — crisp white-blue-red civil service exam prep cover with clean Chinese print | Prop reference for `SH15-a`, `SH15-b`, and `SH16` ending |

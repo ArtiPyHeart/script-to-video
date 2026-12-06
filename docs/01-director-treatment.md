@@ -1,95 +1,98 @@
-# 阶段 1：导演阐述（Director Treatment）
+# Stage 1: Director Treatment
 
-- **文档版本**：`v1.1（Gate 1 已确认锁定）`
-- **原脚本**：[source-script.md](file:///Users/yangqiuyu/Github/script-to-video/scripts/source-script.md)
-- **项目目标**：制作一部高完成度的 AI 写实短剧，用于 **GLA 1011 AV Presentation**，作为后续 PPT 公共政策三选一（Option A / B / C）讨论的叙事引子。
+- **Document Version**: `v1.1 (Gate 1 Approved & Locked)`
+- **Original Chinese Draft**: [source-script.md](../scripts/source-script.md)
+- **Final Approved English Script (v3)**: [source-script-v3.md](../scripts/source-script-v3.md)
+- **Project Goal**: Produce a realistic AI short film for the **GLA 1011 AV Presentation**, serving as the narrative hook before the live slide presentation on public policy options (Option A / B / C).
+
+> **Execution Note**: During Stage 3–6 execution, final video generation was standardized at `720p` (`1280x720`) on Kling `v4_0` / `v4_0_flash` to balance lip-sync quality and dual-account credit budget, with an all-English audio pipeline (`Qwen3-TTS Sohee` narration + native Kling English dialogue) and dual final deliverables (English-narrated + silent presentation cut). The v3 final cut also added the `12.00s` opening title card `SH00` for `02:27.34` total runtime.
 
 ---
 
-## 1. 项目定位与已锁定口径
+## 1. Project Positioning & Locked Specifications
 
-| 维度 | 锁定规格 | 来源 / 依据 |
+| Dimension | Locked Specification | Source / Rationale |
 | :--- | :--- | :--- |
-| **视觉风格** | 现代写实电影感（去广告滤镜与网红磨皮，生活流真实光影） | 用户确认 |
-| **画幅与分辨率** | `16:9` 横屏，`1080p`（`1920x1080`） | 用户确认（课堂大屏投影最佳适配） |
-| **预计成片时长** | 约 `2分50秒 – 3分15秒`（无硬性上限，按音频与戏剧呼吸定尺） | 830 字正文 + 留白估算 |
-| **配音方案** | 全 AI 中文配音：统一温和克制的年轻女声旁白 + 可灵原生角色对白与环境声 | 用户确认（先用 `uvx edge-tts` 试音） |
-| **字幕方案** | **纯英文字幕**（画面底部预留 15% 安全区；AI 视频禁带任何文字字幕） | 用户确认 |
-| **主力模型** | 出图：`magpie-image`（`codex/gpt-image-2`）；视频：`klingai` 最新旗舰 `kling-video-v4_0` | 用户确认 |
-| **片尾边界** | Option A / B / C 政策选项及过渡语不进视频，短片定格“你好，月卡怎么办？”后留白淡黑，交由现场 PPT 承接 | 用户确认（Q6 已锁定） |
+| **Visual Style** | Modern realistic cinema (no glossy ad filters or heavy skin smoothing; natural lived-in lighting) | User approved |
+| **Aspect Ratio & Target Resolution** | `16:9` widescreen; initial target `1080p` (`1920x1080`), executed at `720p` (`1280x720`) for classroom projection efficiency and Kling budget | User approved |
+| **Estimated Runtime** | Original target `02:50 – 03:15` (flexible pacing driven by speech & dramatic beats); final v2 cut `02:16.49`, final v3 cut `02:27.34` | Script pacing + visual breathing room |
+| **Voiceover & Audio Plan** | Initial draft assumed Chinese VO; Stage 3 locked an all-English pipeline: consistent calm young-female AI narration (`Qwen3-TTS Sohee`) + native Kling character dialogue & ambient audio | User approved |
+| **Subtitle Plan** | **English-only subtitles** (15% bottom safe zone reserved in all shots; AI video frames must contain zero burned-in text) | User approved |
+| **Primary Models** | Image generation: `magpie-image` (`codex/gpt-image-2` for base assets, `grok/grok-imagine-image-quality` for keyframes); Video generation: `klingai` `kling-video-v4_0` & `kling-video-v4_0_flash` | User approved |
+| **Ending Boundary** | Policy Option A / B / C slides and transitional lecture remarks stay outside the film; the film holds on *"How much is the monthly pass?"* and fades slowly to black for live slide handoff | User approved (Q6 locked) |
 
 ---
 
-## 2. 账户资源与成本控制策略
+## 2. Account Resources & Cost Control Strategy
 
-1. **当前账户实测**：
-   - 可灵会员等级：**钻石会员（`SSVIP`）**
-   - 可用积分余额：**`600.0`**
-2. **旗舰模型能力（`who_am_i` 实测）**：
-   - `omni_ref_video`（`kling-video-v4_0`）支持 `duration: 3–30s`、`resolution: "1080p"`、`aspect_ratio: "16:9"`、`elements`（主体一致性绑定）、`enable_audio: "true"`、`prefer_multi_shots: "true"`、`image_1..image_10` 与 `audio_1..audio_3`。
-3. **控费与质量平衡方案**：
-   - **出图零可灵积分消耗**：全部角色定妆照、场景设定图、关键道具图及每镜首帧锚图均使用 `magpie-image` 生成与迭代，锁定后再上传至可灵，避免在视频端盲抽返工。
-   - **微信群聊零积分且零乱码**：第 1 幕「家庭群红圈“就业前景广阔”」与第 2 幕「宿舍群吐槽」使用程序化高清 UI 动效生成，不占可灵额度。
-   - **合并长镜减少片段总数**：利用 `kling-video-v4_0` 支持 `3–30s` 与 `prefer_multi_shots` 的特性，将全片凝练为约 **12–14 个连贯叙事视频片段 + 2 段 UI 动效**。
-   - **先单镜实测再批量**：正式批跑前先提交 1–2 个典型镜头实测 `v4_0` 1080p 单秒积分消耗与音画质检，确认积分余量充裕再推进全片。
-
----
-
-## 3. 四幕叙事结构与情绪曲线
-
-全片保留原文全部情节与金句台词，通过克制的视觉演绎强化三家企业的政策对应锚点与前后回调：
-
-### 第一幕：高光与期许（约 `0:00 – 0:28`）
-- **剧情节拍**：985 自动化录取通知书 → 家庭微信群妈妈转发专业介绍并红圈标出“就业前景广阔” → 亲戚夸赞人工智能与机器人 → 大学四年：控制原理课堂/代码 → 毕业设计桌面六轴机械臂顺畅运行。
-- **视觉基调**：暖金日光、清澈充满希望的青春质感。
-- **演绎重点**：给机械臂毕业设计一个自信而克制的启动特写，为后续“实验室能跑 ≠ 产线能用”埋下视觉反差。
-
-### 第二幕：三连碰壁（约 `0:28 – 1:25`）
-用三种截然不同的空间光线与行业质感，在视觉上为片尾 PPT 的 Option A / B / C 留下清晰记忆锚点：
-1. **第一家 · 机器人科技公司（对应 Option A 研发断资）**：明亮冷白的科技展厅与宣传册，小林满怀期待整理毕设资料；随后会议室门前，招聘人员告知新项目研发经费未落、暂停招聘，小林合上文件夹的沉默瞬间。
-2. **第二家 · 老家小型制造厂（对应 Option B 中小企业技术缺口）**：略显昏黄嘈杂的老旧车间，老板拿着几套设备商方案不知如何接驳旧产线；两人对话交锋出核心错位——老板要“能独立带项目的工程师”，小林找“能带自己做项目的工程师”。
-3. **第三家 · 大厂产线岗位 & 宿舍群（对应 Option C 产教脱节）**：冷灰忙碌的会议室，“原理学过、实验室做过”对上“我们这边忙，希望来了就能上手”；当晚昏暗宿舍床上手机微光，宿舍微信群动效弹出：*“也不是学校学的完全没用。就是我刚毕业，人家希望我已经干了三年。”* / *“有合适的顺便推我一下。”*
-
-### 第三幕：假装上班（约 `1:25 – 2:20`）
-- **剧情节拍**：回家两个月，暖黄却气压微沉的餐桌，妈妈每天问“今天有消息吗？”、爸爸劝“出去看看” → 清晨背黑色双肩电脑包出门、早高峰公交挤行 → 发给家里一张看似体面的工位照（有工位、有电脑、旁边有几个年轻人） → 妈妈与小林语音/电话/对话错位包袱：*“一天三十。”“给你三十？”“我给他三十。”* → 揭示“假装上班公司”前台，前台问办不办月卡，小林笑称：*“先按天付吧，万一明天就找到工作了呢？”* → 伪上班蒙太奇（改简历、改作品集、跟邻座互练面试、早晚高峰通勤），落到冷幽默旁白：*“办公室有了，同事有了，早晚高峰也赶上了。就是工资还没有。”*
-- **节奏要点**：喜剧感来自“认真对待一件荒诞的事”——画面像真正都市白领一样体面克制，反衬“一天交三十”的辛酸好笑。
-
-### 第四幕：拐点与神回调（约 `2:20 – 3:05`）
-- **剧情节拍**：再次回到家中同一张餐桌（严格复用机位与光影），爸爸试探：*“要不，你还是试试考公吧。”* 小林抬头反问：*“当年不是你说，学工科好找工作吗？”* 爸爸夹了一筷子菜，停顿半秒：*“当时是当时。现在有个稳定工作也挺好。”* → 深夜卧室孤灯，小林查考公岗位表、点开行测题做题 → 次日清晨，同一条通勤路、同一间极简办公室、同一个前台；坐下后他从熟悉的黑色电脑包里掏出一本全新厚实的《行政职业能力测验》，走到前台平静问道：**“你好，月卡怎么办？”**
-- **收尾处理**：前台/小林定格微动 + 2 秒留白淡黑（已锁定），原过渡句交由现场 PPT 衔接展开 Option A / B / C 讨论。
+1. **Initial Account Baseline (Gate 1)**:
+   - Kling Membership Tier: **Diamond (`SSVIP`)**
+   - Starting Credit Balance (Account #1): **`600.0`** (later supplemented by Account #2 with `600.0` credits)
+2. **Flagship Model Capabilities (`who_am_i` verified)**:
+   - `omni_ref_video` (`kling-video-v4_0`) supports `duration: 3–30s`, `resolution: "720p"` / `"1080p"`, `aspect_ratio: "16:9"`, `elements` (subject identity binding), `enable_audio: "true"`, `prefer_multi_shots: "true"`, `image_1..image_10`, and `audio_1..audio_3`.
+3. **Budget & Quality Balance Plan**:
+   - **Zero Kling credits on still imagery**: All character sheets, environment plates, key props, and per-shot start keyframes are generated and verified via `magpie-image` before uploading to Kling, avoiding blind video retries.
+   - **Zero credits and zero garbled text on chat UI**: Act 1 ("Family WeChat group circling 'excellent career prospects'") and Act 2 ("Roommate group chat") are rendered programmatically with Python `Pillow + ffmpeg`, consuming zero Kling credits.
+   - **Consolidate clips strategically**: Leverage `kling-video-v4_0`'s `3–30s` range and multi-shot capability to keep the film tight at roughly **12–16 live-action clips + programmatic UI animations**.
+   - **Pilot test before batch submission**: Run 1–2 pilot shots first to verify actual per-second credit burn, lip-sync, and visual quality before committing batch runs.
 
 ---
 
-## 4. 摄影美术与文字安全规范
+## 3. Four-Act Narrative Structure & Emotional Arc
 
-1. **摄影质感**：实景自然光与混合环境光（35mm / 50mm 电影定焦感，柔和浅景深），保留真实皮肤纹理与布料褶皱，避免广告棚拍高饱和与过度磨皮。
-2. **空间与服装连续性**：
-   - 家中两场餐桌戏复用同一餐厅环境、同一三人座位布局（小林坐左侧、爸爸坐正中/右前、妈妈坐右侧），通过“天亮日常问询 → 夜晚深谈夹菜”的光温微调体现时间推移。
-   - “假装上班公司”前台与工位区复用同一空间基准，使结局“办月卡”的回调具有强烈宿命感。
-3. **硬性防穿帮与字幕安全区**：
-   - 所有 AI 图像和视频**禁止出现任何烧录字幕、水印、台词气泡**。
-   - 构图时**画面底部预留 15% 安全区**，关键动作、道具（如电脑包掏书、餐桌夹菜、手机握持）放在画面中上部，避免被后期英文字幕遮挡。
+The film preserves all core plot beats and comedic/dramatic lines while visually anchoring the three industry policy failures (Options A, B, and C) and setting up the final callback:
 
----
+### Act 1: Glory & Expectations (`~0:00 – 0:28`)
+- **Story Beats**: Elite "985" university admission letter for Automation -> Mum shares the program brochure in the family chat and highlights *"excellent career prospects"* in red -> Relatives praise AI & robotics -> Four years later: control engineering study -> Smooth desktop 6-axis robotic arm test for final-year graduation project.
+- **Visual Tone**: Warm golden daylight, crisp and hopeful youth energy.
+- **Directorial Focus**: Give the robotic arm graduation project a confident, measured close-up to establish the visual contrast later ("works in a university lab != works on a factory line").
 
-## 5. 声音分层与英文字幕策略
+### Act 2: Three Rejections (`~0:28 – 1:25`)
+Three distinct lighting palettes and industrial environments visually anchor the three policy options (Option A / B / C) for the classroom slides:
+1. **Company 1 — Robotics Startup (maps to Option A: Research Funding Gap)**: Bright cool-white showcase and prototype hope; Jackie/Xiaolin prepares for the interview -> Night-before cancellation notice because R&D funding did not come through; silent moment as hope deflates.
+2. **Company 2 — Hometown Small Factory (maps to Option B: SME Adoption & Technical Gap)**: Slightly dim, noisy legacy workshop; the owner shows a newly delivered robotic arm still sitting in its wooden crate beside the old conveyor line — exposing the mismatch between an employer wanting someone who can set up a line immediately and a graduate needing guidance.
+3. **Company 3 — Job Fair / Large Enterprise Expectations & Dorm Chat (maps to Option C: University-Industry Curriculum Mismatch)**: Busy expo/interview contrast -> Nighttime dimly lit bedroom phone glow, dormitory group chat animation pops up: *"I studied the right thing. All I needed was three years of work experience before graduation."* / *"Send me a referral if you see anything."*
 
-1. **Layer 1 — 统一旁白轨（`narration`）**：
-   - 使用固定年轻女声 AI 旁白（先通过 `uvx edge-tts` 出候选音色试听并锁定，若需更强情感表现力可随时切换外部商用 TTS API）。
-   - **音频驱动原则**：先出全部旁白音频并测量精确到 `0.1s` 的真实时长，再确定对应镜头秒数。
-2. **Layer 2 — 原生对白与环境声轨（`visible_dialogue` / `ambient`）**：
-   - 角色开口戏（如三家企业问答、爸爸妈妈对话、“一天三十/我给他三十”、“月卡怎么办”等）由可灵 `v4_0` 开启 `enable_audio=true` 生成口型同步的中文对白及自然环境音。
-   - 纯旁白镜头严格要求提示词中人物**闭口表演、不说话**，只保留环境底声，避免与旁白叠音打架。
-3. **Layer 3 — UI 音效与极简轻配乐（已锁定）**：
-   - 微信群动画配真实克制的微信消息提示音与轻微打字声。
-   - 在第一幕大学四年、第三幕假装上班蒙太奇、第四幕深夜刷行测至结尾这三处情绪推进段落，铺极克制的极简钢琴/氛围垫乐（有人声时自动大幅压低）。
-4. **纯英文字幕制作**：
-   - 翻译坚持地道自然、简练易读（例：*“假装上班公司”* → *"pretend-to-work office"*；*“考公”* → *"civil service exam"*；*“行测”* → *"Administrative Aptitude Test"*；*“就是工资还没有”* → *"Everything except a paycheck."*）。
-   - 后期混音定稿后按真实语音波形时间码打轴，使用 `ffmpeg` 烧录统一白字黑底半透明描边英文字幕，同时交付 **无字幕母版**、**硬字幕成片** 和 **外挂 `.srt`**。
+### Act 3: Pretending to Work (`~1:25 – 2:20`)
+- **Story Beats**: Two months back home; warm but slightly heavy dining-room atmosphere; Mum beaming as Jackie leaves home every morning carrying his black laptop backpack -> Sends home/shows off a decent-looking desk environment -> Dining-table comedic reversal with Mum: *"Thirty yuan a day."* / *"That's all they pay you?"* / *"No. That's what I pay them."* -> Reveal of the *"pretend-to-work"* shared office reception desk; receptionist asks about a monthly pass, and Jackie declines playfully: *"Just one day. I might find a job tomorrow."* -> Mock-office daily grind montage (fixing resumes, practicing interviews, daily commute) under deadpan irony: *"An office, coworkers, even rush-hour commute — everything except a paycheck."*
+- **Pacing Note**: The humor comes from treating an absurd situation with complete earnestness — crisp white-collar restraint contrasting against paying 30 RMB/day out of pocket.
+
+### Act 4: Turning Point & Callback (`~2:20 – End`)
+- **Story Beats**: Returning to the exact same family dining table (strictly reusing camera framing and lighting grammar); Dad gently suggests the civil service exam (*"How about giving the civil service exam a try?"*) and hands over the thick prep book -> Late-night solitary desk lamp studying exam materials -> Next morning, same commute, same minimalist shared office, same reception desk; carrying the thick *Administrative Aptitude Test* prep book, Jackie walks calmly up to reception and asks: **"How much is the monthly pass?"**
+- **Ending Treatment**: Freeze frame with subtle stillness on Jackie and the receptionist + fade slowly to black (locked), handing off cleanly to live presenters and the Policy Option A / B / C slides.
 
 ---
 
-## 6. 已锁定补充决策（Round 2）
+## 4. Cinematography, Continuity & Text-Safety Rules
 
-- **Q6（已确认）**：片尾原过渡句（*“小林准备考公，有他自己的考虑……”*）交由 PPT 现场口述，短片定格在 *“你好，月卡怎么办？”* 后留白 2 秒淡黑收尾。
-- **Q7（已确认）**：在三处情绪推进段落加入极克制的极简钢琴/氛围垫乐，对白与旁白时自动压低背景音量。
+1. **Photographic Realism**: Natural daylight and mixed ambient practicals (35mm / 50mm cinema prime feel, shallow depth of field), preserving natural skin texture and fabric folds; avoid over-saturated commercial lighting or artificial airbrushing.
+2. **Spatial & Wardrobe Continuity**:
+   - Dining room scenes reuse the same apartment dining layout (Jackie on the left, Dad centered/right-front, Mum on the right), shifting subtly from morning warmth to quiet evening lamp tones.
+   - The "pretend-to-work" reception and open desk area share consistent minimalist white-and-light-wood geometry so the ending "monthly pass" callback hits cleanly.
+3. **Strict Anti-Artifact & Subtitle Safe Zone**:
+   - All AI-generated images and videos **must contain zero burned-in subtitles, watermarks, or speech bubbles**.
+   - Frame every shot with a **15% clean bottom safe zone**, placing key actions and props (laptop backpack, dining bowls, phone, exam prep book) in the upper/middle frame so bottom English subtitles never cover focal details.
+
+---
+
+## 5. Audio Layering & English Subtitle Strategy
+
+1. **Layer 1 — Unified Narration Track (`narration`)**:
+   - Consistent calm young-female AI narrator (`Qwen3-TTS` `speaker="sohee"` running locally via `mlx-audio`).
+   - **Audio-First Principle**: Generate all narration WAV clips first, measure exact real sample durations to `0.01s`, and derive shot timings from actual speech windows.
+2. **Layer 2 — Native Character Dialogue & Ambience (`visible_dialogue` / `ambient`)**:
+   - Speaking scenes (`SH07`, `SH09`, `SH12`, `SH14`, `SH16`) use `kling-video-v4_0` with `enable_audio="true"` for synchronized English lip-sync and realistic room/factory ambience.
+   - Narration-only B-roll shots explicitly prompt characters to **keep mouths closed and refrain from speaking**, and their container audio tracks are stripped cleanly during final `ffmpeg` assembly.
+3. **Layer 3 — UI Sound Effects & Minimal Underscore (Locked)**:
+   - WeChat/chat UI sequences use subtle, realistic notification chimes and soft typing sounds.
+   - Minimal piano/ambient underscore (`-16 LUFS` target dialogue/narration with music automatically ducked under voice) supports transition moments across the campus-to-grind arc and final fade-out.
+4. **English Subtitle Production**:
+   - Keep English lines natural, idiomatic, and concise (e.g., *"pretend-to-work office"*, *"civil service exam"*, *"Administrative Aptitude Test"*, *"Everything except a paycheck."*).
+   - Measure actual final audio speech windows via RMS energy analysis, align timestamps strictly, render crisp RGBA semi-transparent bar overlays via `Pillow`, and export **clean audio master**, **subtitled master**, **silent classroom clean & subtitled cuts (`-an`)**, and standalone **`.srt`**.
+
+---
+
+## 6. Locked Supplemental Decisions (Round 2)
+
+- **Q6 (Confirmed)**: Spoken transition lines (*"Why did Jackie choose civil service..."* / Policy Option A, B, C framing) stay out of the video itself and are delivered live alongside the presentation slides (later also added to the printed rehearsal `.docx` Post-Video cue sheet for Slides 3–5). The film ends right after *"How much is the monthly pass?"* with a held frame and slow fade to black.
+- **Q7 (Confirmed)**: Include restrained minimal piano/ambient underscore ducked cleanly beneath spoken narration and dialogue.

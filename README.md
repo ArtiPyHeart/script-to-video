@@ -1,63 +1,55 @@
-# AI 短剧制作工作台（script-to-video）
+# GLA 1011 AV Presentation — *“Meet Jackie Ma”*
 
-本仓库用于将文字脚本系统化制作成高完成度的 AI 短剧演示（当前项目：**GLA 1011 AV Presentation**），并沉淀可复用的 Agent 短剧生产标准流程。
+This repository contains the production scripts, visual assets, timed subtitles, and rehearsal script for the **GLA 1011 China Group** audiovisual short film (**02:27.3 / 147.3 seconds**, **1280×720**, **24 fps**), exploring how innovation policy can create genuine graduate employment in China.
 
----
-
-## 一、核心规范与配置
-
-- 协作流程与原则：[AGENTS.md](AGENTS.md)
-- 英文定稿正式生产脚本（`v2` · 21 段 / 296 词）：[scripts/source-script-v2.md](scripts/source-script-v2.md)
-- 中文原始脚本归档（`v1` 历史留档）：[scripts/source-script.md](scripts/source-script.md)
-- 项目级 MCP 配置：[`.agents/mcp_config.json`](.agents/mcp_config.json)（[`.agents/`](.agents/)）
+> **Note for Group Members:** Audio (`.wav`) and video (`.mp4`) files are excluded from Git (`.gitignore`) and kept locally on disk to keep the repository lightweight. All scripts, character/scene keyframes, documentation, `.srt` subtitles, and the printable Word rehearsal script are tracked here.
 
 ---
 
-## 二、阶段文档（[`docs/`](docs/)）
+## 1. Classroom & Rehearsal Deliverables ([`output/`](output/))
 
-| 阶段 | 文档 | 当前状态 |
+| Deliverable | Purpose | Notes |
 | :--- | :--- | :--- |
-| 阶段 1 · 立项对焦 | [docs/01-director-treatment.md](docs/01-director-treatment.md) | `v1.1` · 核心规格（已调整为英文配音 + 720p 路线） |
-| 阶段 2 · 资产圣经 | [docs/02-asset-bible.md](docs/02-asset-bible.md) | `v1.2` · `CHAR_XIAOLIN` (`328287420204216`) + `CHAR_MOM` (`328414787208267`) 已入库 |
-| 阶段 3 · 音频驱动分镜与预算 | [docs/03-storyboard.md](docs/03-storyboard.md) | `Gate 3` · 11 段英文旁白实测定轴 + 全 Kling 双账号预算已确认 |
-| 阶段 4 · 首帧锚图与 UI 动效 | [`shots/keyframes/`](shots/keyframes/) · [`ui/`](ui/) | `Gate 4` ✅ · 14 张首帧锚图 + 4 套程序化微信/通知动效已验收 |
-| 阶段 5 · 逐镜质检日志 | [docs/04-qc-log.md](docs/04-qc-log.md) | `Gate 5` ✅ · 全片 16 镜素材全部验收通过（含 `SH05-a v2` 返修与 `SH15-b` 去头方案） |
-| 阶段 6 · 全片成品交付 | [`output/`](output/) · [docs/04-qc-log.md](docs/04-qc-log.md) | `Gate 6` ✅ · `02:16.49` 四版本成片、`.srt` 与全英文排练脚本 `.docx` 已终验定版 |
-| 实战经验沉淀 | [docs/lessons.md](docs/lessons.md) | 已持续更新（含 `v4_0_flash` 控跳变、切分 B-roll 与混音防衰减经验） |
+| **[GLA_1011_Rehearsal_Script_and_Timeline.docx](output/GLA_1011_Rehearsal_Script_and_Timeline.docx)** | **Printable Group Rehearsal Script** | 100% English A4 print layout with **Chiara / Zimo / Qingyi / Qianrong** role assignments, exact timecodes (Part 1 film `00:00.0 – 02:27.3`), and Part 2 Policy Options speech (Slides 3–5). Tracked in Git. |
+| `output/final_silent_subtitled.mp4` | **Live Rehearsal Video (Silent + Cues)** | Zero audio streams (`-an`). Plays on-screen English subtitles as visual pacing cues for live classroom voiceover. |
+| `output/final_silent_clean.mp4` | **Live Performance Video (Silent, Clean)** | Zero audio streams (`-an`), zero burned-in subtitles — ideal once the group is off-book. |
+| `output/final_en_subtitled.mp4` | **Full AI English Film (Subtitled)** | Complete AI voiceover (`Sohee` narration + Kling native character dialogue) with waveform-synced burned-in English subtitles. Great as a timing reference or backup video. |
+| `output/final_en_clean.mp4` | **Full AI English Master (Clean Audio)** | Complete audio mix without burned-in subtitles. |
+| **[subtitles/final_en.srt](subtitles/final_en.srt)** | **External SRT Subtitle Track** | `42` waveform-aligned English subtitle cues matching the `02:27.3` final edit. Tracked in Git. |
 
 ---
 
-## 三、已产出资产与试音素材
+## 2. How This Film Was Made (Production Workflow)
 
-### 1. 基准定妆 / 场景 / 道具图（[`assets/`](assets/)）
-- Jackie / 小林 · 面试衬衫态（`CHAR_XIAOLIN` 主图 · `element_id: 328287420204216`）：[assets/char_xiaolin_s1_front.png](assets/char_xiaolin_s1_front.png)
-- Jackie / 小林 · 日常卫衣态（`CHAR_XIAOLIN` 副图）：[assets/char_xiaolin_s2_daily.png](assets/char_xiaolin_s2_daily.png)
-- 爸爸（`CHAR_DAD`）：[assets/char_dad.png](assets/char_dad.png)
-- 妈妈（`CHAR_MOM`）：[assets/char_mom.png](assets/char_mom.png)
-- 家中餐厅空镜（`LOC_DINING_ROOM`）：[assets/loc_dining_room.png](assets/loc_dining_room.png)
-- 假装上班公司空镜（`LOC_FAKE_OFFICE`）：[assets/loc_fake_office.png](assets/loc_fake_office.png)
-- 《行政职业能力测验》道具特写（`PROP_XINGCE_BOOK`）：[assets/prop_xingce_book.png](assets/prop_xingce_book.png)
+To keep the characters, environments, lighting, and spoken pacing cohesive across 16 shots while staying within tight generation budgets and ensuring zero garbled on-screen text, the film was built in **six gated stages**:
 
-### 2. 英文声线定版与全片旁白（[`audio/`](audio/)）
-- **定版旁白试音保留（[`audio/auditions_en/`](audio/auditions_en/)）**：[en_narrator_3_sohee_warm.wav](audio/auditions_en/en_narrator_3_sohee_warm.wav)（`Sohee` · `13.12s`）
-- **全片 11 段定稿英文旁白（[`audio/narration_en/`](audio/narration_en/)，合计 `88.56s`，`0` Kling 积分）**：
-  - `N01`–`N11` 已由本地 `mlx-audio` Qwen3-TTS 生成落盘，逐段时长见 [docs/03-storyboard.md](docs/03-storyboard.md)。
-
-### 3. 阶段 6 最终成片与分享排练交付包（[`output/`](output/) · `02:16.49` / `1280×720` / `24fps`）
-- **全英文小组分享与排练脚本（打印版 `.docx`）**：[output/GLA_1011_Rehearsal_Script_and_Timeline.docx](output/GLA_1011_Rehearsal_Script_and_Timeline.docx)（含 5 角色分工汇总、8 场 22 条精确时间码台词及表演提示，已纳入 Git 同步）
-- **主力英文完整版（硬字幕 · 教室播映主文件，本地保留）**：[output/final_en_subtitled.mp4](output/final_en_subtitled.mp4)（`33.38 MB` · `Sohee` 旁白 + 5 段 Kling 原生英文对白 + 37 条英文字幕）
-- **英文无字幕混音母版（本地保留）**：[output/final_en_clean.mp4](output/final_en_clean.mp4)（`45.90 MB`）
-- **现场真人配音无音频版（纯画面 · `-an`，本地保留）**：[output/final_silent_clean.mp4](output/final_silent_clean.mp4)（`43.03 MB`）
-- **现场真人配音无音频版（含英文字幕 · `-an`，本地保留）**：[output/final_silent_subtitled.mp4](output/final_silent_subtitled.mp4)（`30.52 MB`）
-- **外挂英文字幕**：[subtitles/final_en.srt](subtitles/final_en.srt)（`37` 条波形精确对轴，已纳入 Git 同步）
+1. **Story & Treatment Alignment** — Locked visual realism (naturalistic 35mm documentary feel across Chinese university, home, factory, and modern coworking settings), `16:9` widescreen framing, and a clean bottom 15% safe zone reserved for subtitles.
+2. **Character & Location Asset Bible ([`assets/`](assets/))** — Generated unified reference portraits for **Jackie** (`char_xiaolin_s1_front.png`, `char_xiaolin_s2_daily.png`), **Mum** (`char_mom.png`), **Dad** (`char_dad.png`), core locations (`loc_dining_room.png`, `loc_fake_office.png`), and the civil service exam book prop (`prop_xingce_book.png`). Core characters were registered as reusable **Kling Element** subjects so faces and outfits stayed consistent across every shot.
+3. **Audio-First Script & Pacing (`v3`)** — Split spoken lines cleanly into **Narrator segments (`N01–N11`)** and **Native Dialogue scenes (`SH07`, `SH09`, `SH12`, `SH14`, `SH16`)**. Narration tracks were synthesized locally first and measured via `ffprobe` / waveform silence detection so visual cut points land naturally inside breath pauses.
+4. **Shot Keyframes & Programmatic UI Motion Graphics** — Generated `2K` (`2816×1584`) opening frames for every live-action shot ([`shots/keyframes/`](shots/keyframes/)). Rather than trusting video AI to spell English chat messages cleanly, all text-heavy screens—the **Opening Title Card** (`SH00`), **Family WeChat Card & Red-Circle Highlight** (`SH02-b`), **Relatives Group Chat** (`SH03`), **HR Cancellation Notice** (`SH05-b`), and **Dorm Chat** (`SH10`)—were rendered pixel-perfectly in Python with `Pillow` + `ffmpeg`.
+5. **Video Generation & Shot-by-Shot Quality Control** — Generated B-roll clips cleanly with muted prompts and multi-turn dialogue shots with native lip-synced speech. Every clip was inspected frame-by-frame (catching and re-shooting a mid-clip zoom jump in `SH05-a` and trimming `0.20s` off a color-shifted start in `SH15-b`).
+6. **Final Assembly, Audio Mixing & Dual Export ([build_final_deliverables.py](scripts/build_final_deliverables.py))** — All 20 normalized video blocks (`1280×720`, `24 fps`, uniform `bt709` color space) were concatenated frame-accurately. Ambient/hallucinated B-roll audio was stripped, narration and dialogue tracks were loudness-normalized (`-16 LUFS`, peak `-1.0 dB`), English subtitles were rendered via transparent RGBA PNG overlays, and both English-audio and silent (`-an`) versions were exported and verified.
 
 ---
 
-## 四、脚本与后续生产目录
+## 3. AI Models & Engineering Tools Used
 
-- [`scripts/`](scripts/) — 全片总装脚本（[build_final_deliverables.py](scripts/build_final_deliverables.py)）、全英文排练脚本导出（[build_rehearsal_docx.py](scripts/build_rehearsal_docx.py)）、定稿脚本（[source-script-v2.md](scripts/source-script-v2.md)、[source-script.md](scripts/source-script.md)）、全片英文旁白脚本（[generate_full_en_narration.py](scripts/generate_full_en_narration.py)）、UI 动效生成脚本（[build_ui_animations.py](scripts/build_ui_animations.py)）
-- [`ui/`](ui/) — 程序化虚化背景微信群/通知动效（`1280x720`, `24fps`，本地保留）：[ui_sh02b_family_highlight.mp4](ui/ui_sh02b_family_highlight.mp4)（`8.50s`）、[ui_sh03_family_chat.mp4](ui/ui_sh03_family_chat.mp4)（`7.00s`）、[ui_sh05b_cancel_notice.mp4](ui/ui_sh05b_cancel_notice.mp4)（`6.00s`）、[ui_sh10_dorm_chat.mp4](ui/ui_sh10_dorm_chat.mp4)（`10.50s`）
-- [`shots/`](shots/) · [`shots/keyframes/`](shots/keyframes/) · [`shots/videos/`](shots/videos/) — 全部 15 张首帧锚图（已纳入 Git）+ 15 个定稿分镜视频（本地保留）
-- [`subtitles/`](subtitles/) — 实测对轴 `.srt` 英文字幕
-- [`output/`](output/) — 全英文排练脚本 `.docx` + 本地保留的四版本最终成片
-- `.agents/skills/` — 从本流程凝练的可复用短剧制作 Skills
+| Component | Model / Tool | Role in This Film |
+| :--- | :--- | :--- |
+| **Keyframes & Character Consistency Images** | **Grok Imagine Image Quality** (`grok/grok-imagine-image-quality`, `2K` `16:9`) | Generated unified-lighting character sheets, locations, props, and opening frames anchored to `assets/` references. |
+| **Speaking Dialogue Shots (`SH07`, `SH09`, `SH12`, `SH14`, `SH16`)** | **Kling Video 4.0** (`kling-video-v4_0`, `720p`, native audio on) + **Kling Elements** | Produced multi-turn lip-synced English conversations (e.g., the 4-turn dinner table twist in `SH12`) directly in-model for natural facial expressions and room ambience. |
+| **Silent Narrative B-Roll (`SH01–SH08`, `SH11–SH15-b`)** | **Kling Video 4.0 Flash** (`kling-video-v4_0_flash`, `720p`) + **Kling Elements** | Generated continuous single-shot movement behind narration (campus walk, robotic arm lab test, factory aisle walkthrough, morning departure, desk work). Default flash audio tracks were stripped in Stage 6. |
+| **English Documentary Narration (`N01–N11`)** | **Qwen3-TTS 1.7B CustomVoice (`Sohee`)** via local **`mlx-audio`** | Ran locally on Apple Silicon (`0` cloud credits) to produce consistent, warm English voiceover tracks with natural documentary pacing. |
+| **Title Card, WeChat UIs & Subtitles** | **Python (`Pillow` + `python-docx`)** | Rendered typographically crisp motion graphics (`build_title_card.py`, `build_ui_animations.py`), anti-aliased bottom-safe subtitle PNG overlays, and the printable group `.docx` script (`build_rehearsal_docx.py`). |
+| **Assembly, Mixing & Verification** | **`ffmpeg` / `ffprobe`** | Performed `bt709` color alignment, `loudnorm` audio leveling, `amix` + `alimiter` mastering, `-an` audio stripping for live classroom files, and duration/loudness QA. |
+
+---
+
+## 4. Repository Layout
+
+- [`scripts/`](scripts/) — Final production script ([source-script-v3.md](scripts/source-script-v3.md)), full assembly pipeline ([build_final_deliverables.py](scripts/build_final_deliverables.py)), opening title card generator ([build_title_card.py](scripts/build_title_card.py)), WeChat/notice UI generator ([build_ui_animations.py](scripts/build_ui_animations.py)), local TTS narration generator ([generate_full_en_narration.py](scripts/generate_full_en_narration.py)), and Word rehearsal script builder ([build_rehearsal_docx.py](scripts/build_rehearsal_docx.py)).
+- [`assets/`](assets/) — Character portraits, location plates, and exam book prop reference images (`0.5–2.4 MB` PNGs).
+- [`shots/keyframes/`](shots/keyframes/) — All `15` finalized `2K` opening keyframes (`16:9`).
+- [`subtitles/`](subtitles/) — Waveform-aligned [final_en.srt](subtitles/final_en.srt).
+- [`output/`](output/) — Final printable [GLA_1011_Rehearsal_Script_and_Timeline.docx](output/GLA_1011_Rehearsal_Script_and_Timeline.docx) (tracked) plus the 4 local `.mp4` video deliverables (`final_*.mp4`).
+- [`docs/`](docs/) — Detailed internal production records (treatment, asset bible, storyboard timeline, QC log, and lessons learned).

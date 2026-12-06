@@ -39,19 +39,20 @@ class ClipSpec:
 
 
 TIMELINE: list[ClipSpec] = [
-    ClipSpec("SH01", "shots/videos/sh01_campus_intro_raw.mp4", "broll_trim", False, duration=7.00, fade_in=0.40),
+    ClipSpec("SH00", "ui/ui_sh00_title_card.mp4", "ui", False),
+    ClipSpec("SH01", "shots/videos/sh01_campus_intro_raw.mp4", "broll_trim", False, duration=5.50, fade_in=0.25),
     ClipSpec("SH02-a", "shots/videos/sh02a_admission_dining_raw.mp4", "broll_trim", False, duration=6.00),
     ClipSpec("SH02-b", "ui/ui_sh02b_family_highlight.mp4", "ui", False),
     ClipSpec("SH03", "ui/ui_sh03_family_chat.mp4", "ui", False),
-    ClipSpec("SH04", "shots/videos/sh04_lab_robotic_arm_raw.mp4", "broll_trim", False, duration=8.50),
-    ClipSpec("SH05-a", "shots/videos/sh05a_night_desk_v2_raw.mp4", "broll_trim", False, duration=6.00),
-    ClipSpec("SH05-b", "ui/ui_sh05b_cancel_notice.mp4", "ui", False),
+    ClipSpec("SH04", "shots/videos/sh04_lab_robotic_arm_raw.mp4", "broll_trim", False, duration=9.00),
+    ClipSpec("SH05-a", "shots/videos/sh05a_night_desk_v2_raw.mp4", "broll_slow", False, pts_factor=1.14, duration=6.85),
+    ClipSpec("SH05-b", "ui/ui_sh05b_cancel_notice.mp4", "ui", False, tpad_stop=0.50),
     ClipSpec("SH06", "shots/videos/sh06_jobfair_screen_raw.mp4", "broll_trim", False, duration=5.50),
     ClipSpec("SH07", "shots/videos/sh07_jobfair_booth_raw.mp4", "dialogue", True),
     ClipSpec("SH08", "shots/videos/sh08_factory_walkin_raw.mp4", "broll_slow", False, pts_factor=1.22, duration=12.25),
     ClipSpec("SH09", "shots/videos/pilot_s4_v2_8s_raw.mp4", "dialogue", True),
     ClipSpec("SH10", "ui/ui_sh10_dorm_chat.mp4", "ui", False),
-    ClipSpec("SH11", "shots/videos/sh11_morning_departure_raw.mp4", "broll_trim", False, duration=6.50),
+    ClipSpec("SH11", "shots/videos/sh11_morning_departure_raw.mp4", "broll_trim", False, duration=5.00),
     ClipSpec("SH12", "shots/videos/sh12_dining_table_twist_raw.mp4", "dialogue", True),
     ClipSpec("SH13", "shots/videos/sh13_fake_office_desk_raw.mp4", "broll_trim", False, duration=6.50),
     ClipSpec("SH14", "shots/videos/sh14_reception_daypass_raw.mp4", "dialogue", True),
@@ -61,15 +62,15 @@ TIMELINE: list[ClipSpec] = [
 ]
 
 NARRATIONS = [
-    ("N01", "audio/narration_en/n01_s1_intro.wav", "SH01", 0.50),
+    ("N01", "audio/narration_en/n01_s1_intro.wav", "SH00", 0.50),
     ("N02", "audio/narration_en/n02_s2_985_mum.wav", "SH02-a", 0.45),
     ("N03", "audio/narration_en/n03_s2_relatives.wav", "SH03", 0.45),
-    ("N04", "audio/narration_en/n04_s3_robotic_arm.wav", "SH04", 0.50),
-    ("N05", "audio/narration_en/n05_s3_cancelled.wav", "SH05-a", 0.50),
+    ("N04", "audio/narration_en/n04_s3_robotic_arm.wav", "SH04", 0.40),
+    ("N05", "audio/narration_en/n05_s3_cancelled.wav", "SH05-a", 0.40),
     ("N06", "audio/narration_en/n06_s4a_job_fair.wav", "SH06", 0.45),
     ("N07", "audio/narration_en/n07_s4b_factory_intro.wav", "SH08", 0.45),
     ("N08", "audio/narration_en/n08_s5_roommates.wav", "SH10", 0.45),
-    ("N09", "audio/narration_en/n09_s6_morning_commute.wav", "SH11", 0.40),
+    ("N09", "audio/narration_en/n09_s6_morning_commute.wav", "SH11", 0.45),
     ("N10", "audio/narration_en/n10_s7_pretend_office.wav", "SH13", 0.45),
     ("N11", "audio/narration_en/n11_s8_civil_service.wav", "SH15-a", 0.40),
 ]
@@ -126,7 +127,7 @@ def normalize_clip(idx: int, spec: ClipSpec) -> Path:
         if spec.fade_out_d > 0:
             fade_st = max(0.1, src_dur + spec.tpad_stop - spec.fade_out_d)
             vf_parts.append(f"fade=t=out:st={fade_st:.3f}:d={spec.fade_out_d:.2f}")
-    vf_parts.append("format=yuv420p")
+    vf_parts.append("setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,format=yuv420p")
     vf = ",".join(vf_parts)
 
     cmd = ["ffmpeg", "-y"]
@@ -165,7 +166,7 @@ def normalize_clip(idx: int, spec: ClipSpec) -> Path:
             str(dst),
         ])
     else:
-        target_dur = spec.duration if spec.duration is not None else src_dur
+        target_dur = spec.duration if spec.duration is not None else (src_dur + spec.tpad_stop)
         cmd.extend(["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={target_dur:.3f}"])
         filter_complex = f"[0:v]{vf}[v];[1:a]atrim=duration={target_dur:.3f}[a]"
         cmd.extend([
@@ -191,10 +192,13 @@ def build_cues(t0: dict[str, float], narr_starts: dict[str, float]) -> list[tupl
     n = narr_starts
     d = t0
     cues = [
-        # N01
-        (n["N01"] + 0.00, n["N01"] + 0.85, "Hi everyone."),
-        (n["N01"] + 1.25, n["N01"] + 4.80, "How could innovation policy help young people find jobs in China?"),
-        (n["N01"] + 5.15, n["N01"] + 6.15, "Meet Jackie Ma."),
+        # N01 (spans SH00 title card 12.0s -> SH01 campus walk 5.5s)
+        (n["N01"] + 0.00, n["N01"] + 1.00, "Hi everyone!"),
+        (n["N01"] + 1.65, n["N01"] + 2.95, "We’re the China Group."),
+        (n["N01"] + 3.70, n["N01"] + 7.10, "Today, we’d like to explore how innovation policy"),
+        (n["N01"] + 7.20, n["N01"] + 11.20, "can create better job opportunities for young graduates in China."),
+        (n["N01"] + 12.25, n["N01"] + 13.70, "Let’s start with a story."),
+        (n["N01"] + 14.05, n["N01"] + 15.45, "Meet Jackie Ma."),
         # N02
         (n["N02"] + 0.00, n["N02"] + 6.00, "When Jackie got into one of China’s elite “985” universities to study automation,"),
         (n["N02"] + 6.40, n["N02"] + 9.75, "his mum shared the program description in the family chat."),
@@ -203,12 +207,14 @@ def build_cues(t0: dict[str, float], narr_starts: dict[str, float]) -> list[tupl
         (n["N03"] + 0.00, n["N03"] + 1.30, "“Great choice!”"),
         (n["N03"] + 1.90, n["N03"] + 6.15, "“AI, robots… everyone’s going to need you!” his relatives said."),
         # N04
-        (n["N04"] + 0.00, n["N04"] + 2.65, "Four years later, it looked like they were right."),
-        (n["N04"] + 3.35, n["N04"] + 7.60, "For his final project, Jackie had built and tested a robotic arm."),
-        # N05
-        (n["N05"] + 0.00, n["N05"] + 5.60, "A robotics company saw his video and invited him to interview for a role testing prototypes."),
-        (n["N05"] + 6.15, n["N05"] + 8.00, "The night before, they cancelled."),
-        (n["N05"] + 8.70, n["N05"] + 11.00, "The research funding hadn’t come through."),
+        (n["N04"] + 0.00, n["N04"] + 1.00, "Four years later,"),
+        (n["N04"] + 1.40, n["N04"] + 4.85, "Jackie graduated with a robotic arm project under his belt."),
+        (n["N04"] + 5.55, n["N04"] + 8.40, "He had built and tested the arm himself."),
+        # N05 (spans SH05-a desk 6.85s -> SH05-b cancel notice 6.50s)
+        (n["N05"] + 0.00, n["N05"] + 2.70, "A robotics company saw his project video"),
+        (n["N05"] + 2.85, n["N05"] + 6.35, "and invited him to interview for a job testing prototypes."),
+        (n["N05"] + 6.70, n["N05"] + 9.30, "But the night before the interview, they cancelled."),
+        (n["N05"] + 10.35, n["N05"] + 12.35, "The research funding hadn’t come through."),
         # N06
         (n["N06"] + 0.00, n["N06"] + 4.65, "At a job fair, Jackie spotted a video of a robotic arm sorting parts."),
         # SH07
@@ -227,8 +233,8 @@ def build_cues(t0: dict[str, float], narr_starts: dict[str, float]) -> list[tupl
         (n["N08"] + 2.95, n["N08"] + 4.55, "“I studied the right thing."),
         (n["N08"] + 5.10, n["N08"] + 9.70, "All I needed was three years of work experience before graduation.”"),
         # N09
-        (n["N09"] + 0.00, n["N09"] + 4.05, "Soon, Jackie was leaving home every morning with his laptop."),
-        (n["N09"] + 4.50, n["N09"] + 5.80, "His mum beamed."),
+        (n["N09"] + 0.00, n["N09"] + 2.50, "Soon, Jackie was leaving home with his laptop."),
+        (n["N09"] + 2.80, n["N09"] + 3.95, "His mum beamed."),
         # SH12
         (d["SH12"] + 1.10, d["SH12"] + 2.45, "Mum: “How much do you make?”"),
         (d["SH12"] + 3.65, d["SH12"] + 4.65, "Jackie: “Thirty yuan a day.”"),
@@ -439,7 +445,7 @@ def main():
     sub_filter = ";".join(sub_filter_lines)
 
     en_subtitled = OUT_DIR / "final_en_subtitled.mp4"
-    cmd_sub = ["ffmpeg", "-y", "-i", str(en_clean)]
+    cmd_sub = ["ffmpeg", "-y", "-reinit_filter", "0", "-i", str(en_clean)]
     for p in png_paths:
         cmd_sub.extend(["-i", str(p)])
     cmd_sub.extend([
@@ -479,16 +485,15 @@ def main():
                 if "mean_volume" in ln or "max_volume" in ln:
                     print("  ", ln.split("]")[-1].strip())
 
-    # 8. Extract 8 QC frames covering key transitions, UI, dialogue & SH15-b head
+    # 8. Extract 7 QC frames covering the new Title Card, updated scenes & finale
     qc_timestamps = [
-        ("01_sh01_intro", t0["SH01"] + 3.00),
-        ("02_sh02b_ui_sub", t0["SH02-b"] + 6.50),
-        ("03_sh05a_v2_desk", t0["SH05-a"] + 2.60),
-        ("04_sh07_dialogue", t0["SH07"] + 1.80),
-        ("05_sh08_factory", t0["SH08"] + 5.50),
-        ("06_sh12_twist", t0["SH12"] + 8.60),
-        ("07_sh15b_head_check", t0["SH15-b"] + 0.15),
-        ("08_sh16_finale", t0["SH16"] + 3.40),
+        ("01_sh00_title_sub", t0["SH00"] + 8.50),
+        ("02_sh01_meet_jackie", t0["SH01"] + 3.00),
+        ("03_sh04_lab_n04", t0["SH04"] + 3.50),
+        ("04_sh05a_desk_n05", t0["SH05-a"] + 4.20),
+        ("05_sh05b_cancel_n05", t0["SH05-b"] + 1.80),
+        ("06_sh11_morning_n09", t0["SH11"] + 3.50),
+        ("07_sh16_finale", t0["SH16"] + 3.40),
     ]
     for name, ts in qc_timestamps:
         out_png = QC_DIR / f"{name}.png"
